@@ -45,7 +45,7 @@ Contents of this repo are as follows:
   - [Testing](#Testing)
   - [Plotting](#Plotting)
   - [Use Bi-DexHands in Python scripts](#Use-Bi-DexHands-in-Python-scripts)
-- [Enviroments Performance](#Enviroments-Performance)
+- [Environment Performance](#environment-performance)
   - [Figures](#Figures)
 - [Offline RL Datasets](#Offline-RL-Datasets)
 - [Use rl_games to train our tasks](#Use-rl_games-to-train-our-tasks)
@@ -330,7 +330,7 @@ while not terminated:
     obs, reward, done, info = env.step(act)
 ```
 
-## Enviroment Performance
+## Environment Performance
 
 ### Figures
 
