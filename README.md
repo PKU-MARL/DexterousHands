@@ -22,7 +22,7 @@ Reaching human-level sophistication of hand dexterity and bimanual coordination 
 - **Comprehensive RL Benchmark**: we provide the first bimanual manipulation task environment for RL, MARL, Multi-task RL, Meta RL, and Offline RL practitioners, along with a comprehensive benchmark for SOTA continuous control model-free RL/MARL methods. See [example](./bidexhands/algorithms/marl/)
 - **Heterogeneous-agents Cooperation**: Agents in Bi-DexHands (i.e., joints, fingers, hands,...) are genuinely heterogeneous; this is very different from common multi-agent environments such as [SMAC](https://github.com/oxwhirl/smac)  where agents can simply share parameters to solve the task. 
 - **Task Generalization**: we introduce a variety of dexterous manipulation tasks (e.g., handover, lift up, throw, place, put...) as well as enormous target objects from the [YCB](https://rse-lab.cs.washington.edu/projects/posecnn/) and [SAPIEN](https://sapien.ucsd.edu/) dataset (>2,000 objects); this allows meta-RL and multi-task RL algorithms to be tested on the task generalization front. 
-- **Point Cloud**: We provide the ability to use point clouds as observations. We used the depth camera in Isaacc Gym to get the depth image and then convert it to partial point cloud. We can customize the pose and numbers of depth cameras to get point cloud from difference angles. The density of generated point cloud depends on the number of the camera pixels. See the [visual input docs](./docs/point-cloud.md). 
+- **Point Cloud**: We provide the ability to use point clouds as observations. We used the depth camera in Isaac Gym to get the depth image and then convert it to partial point cloud. We can customize the pose and numbers of depth cameras to get point cloud from difference angles. The density of generated point cloud depends on the number of the camera pixels. See the [visual input docs](./docs/point-cloud.md). 
 - **Quick Demos**
 
 <div align=center>
@@ -45,7 +45,7 @@ Contents of this repo are as follows:
   - [Testing](#Testing)
   - [Plotting](#Plotting)
   - [Use Bi-DexHands in Python scripts](#Use-Bi-DexHands-in-Python-scripts)
-- [Enviroments Performance](#Enviroments-Performance)
+- [Environment Performance](#environment-performance)
   - [Figures](#Figures)
 - [Offline RL Datasets](#Offline-RL-Datasets)
 - [Use rl_games to train our tasks](#Use-rl_games-to-train-our-tasks)
@@ -305,7 +305,7 @@ python train.py --task=ShadowHandOver --algo=happo --model_dir=logs/shadow_hand_
 Users can convert all tfevent files into csv files and then try plotting the results. Note that you should verify `env-num` and `env-step` same as your experimental setting. For the details, please refer to the `./utils/logger/tools.py`.
 
 ```bash
-# geenrate csv for sarl and marl algorithms
+# generate csv for sarl and marl algorithms
 $ python ./utils/logger/tools.py --alg-name <sarl algorithm> --alg-type sarl --env-num 2048 --env-step 8 --root-dir ./logs/shadow_hand_over --refresh 
 $ python ./utils/logger/tools.py --alg-name <marl algorithm> --alg-type marl --env-num 2048 --env-step 8 --root-dir ./logs/shadow_hand_over --refresh 
 # generate figures
@@ -330,11 +330,11 @@ while not terminated:
     obs, reward, done, info = env.step(act)
 ```
 
-## Enviroment Performance
+## Environment Performance
 
 ### Figures
 
-We provide stable and reproducible baselins run by **PPO, HAPPO, MAPPO, SAC** algorithms. All baselines are run under the parameters of `2048 num_env` and `100M total_step`. The `dataset` folder contains the raw csv files. 
+We provide stable and reproducible baselines run by **PPO, HAPPO, MAPPO, SAC** algorithms. All baselines are run under the parameters of `2048 num_env` and `100M total_step`. The `dataset` folder contains the raw csv files. 
 
 <table>
     <tr>
@@ -508,7 +508,7 @@ CUDA kernel errors might be asynchronously reported at some other API call,so th
 
 ## Future Plan
  - [x] Success Metric for all tasks
- - [ ] Add fatory environment (see [this](https://sites.google.com/nvidia.com/factory))
+ - [ ] Add factory environment (see [this](https://sites.google.com/nvidia.com/factory))
  - [x] Add support for the default IsaacGymEnvs RL library [rl-games](https://github.com/Denys88/rl_games)
 
 ## Citation
@@ -532,7 +532,7 @@ Bi-DexHands is a project contributed by [Yuanpei Chen](https://github.com/cypypc
 We also thank the list of contributors from the following two open source repositories: 
 [Isaac Gym](https://github.com/NVIDIA-Omniverse/IsaacGymEnvs), [HATRPO](https://github.com/cyanrain7/TRPO-in-MARL).
 
-We also recommend users to read [the early work](https://arxiv.org/abs/2009.05104) on dexterous hands manipulation that inpisres this work.
+We also recommend users to read [the early work](https://arxiv.org/abs/2009.05104) on dexterous hands manipulation that inspires this work.
 
 ## License
 
